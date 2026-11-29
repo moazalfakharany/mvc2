@@ -8,7 +8,9 @@ namespace mvc2.Context
     {
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
-            optionsBuilder.UseSqlServer("Server=.; DataBase=Gym;Trusted_Connection=True;TrustServerCeritficate=true;");
+            optionsBuilder.UseSqlServer(
+                "Server=.;Database=mvc2;Trusted_Connection=True;TrustServerCertificate=True;"
+            );
         }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

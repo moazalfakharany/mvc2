@@ -10,11 +10,11 @@ using mvc2.Context;
 
 #nullable disable
 
-namespace mvc2.Context.Migrations
+namespace mvc2.Migrations
 {
     [DbContext(typeof(GymDbContext))]
-    [Migration("20261121203837_InitialCreate")]
-    partial class InitialCreate
+    [Migration("20261128135502_CreatePlansTable")]
+    partial class CreatePlansTable
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -173,7 +173,7 @@ namespace mvc2.Context.Migrations
 
                     b.ToTable("Plans", t =>
                         {
-                            t.HasCheckConstraint("PlanDurationCheck", "DurationDays Between 1 And 365");
+                            t.HasCheckConstraint("PlanDurationCheck", "DurationDate Between 1 And 365");
                         });
                 });
 

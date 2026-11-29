@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-namespace mvc2.Context.Migrations
+namespace mvc2.Migrations
 {
     /// <inheritdoc />
     public partial class InitialCreate : Migration
@@ -53,7 +53,7 @@ namespace mvc2.Context.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Plans", x => x.Id);
-                    table.CheckConstraint("PlanDurationCheck", "DurationDays Between 1 And 365");
+                    table.CheckConstraint("PlanDurationCheck", "DurationDate Between 1 And 365");
                 });
 
             migrationBuilder.CreateTable(

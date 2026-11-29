@@ -12,7 +12,7 @@ namespace mvc2.Context.Configurations
                                 .HasDefaultValueSql("GetDate()");
             builder.ToTable(T =>
             {
-                T.HasCheckConstraint("PlanDurationCheck", "DurationDays Between 1 And 365");
+                T.HasCheckConstraint("PlanDurationCheck", "DurationDate Between 1 And 365");
             });
         }
     }
