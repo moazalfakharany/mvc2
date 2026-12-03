@@ -1,3 +1,8 @@
+using Microsoft.EntityFrameworkCore;
+using mvc2.Context;
+using mvc2.Repositories.Classes;
+using mvc2.Repositories.Interface;
+
 namespace mvc2
 {
     public class Program
@@ -8,6 +13,13 @@ namespace mvc2
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
+            builder.Services.AddDbContext<GymDbContext>(options =>
+            {
+                options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
+            });
+
+            builder.Services.AddScoped<IPlanRepositories, PlanRepository>();
+            builder.Services.AddScoped<IMemberShipRepository, MemberShipRepository>();
 
             var app = builder.Build();
 
