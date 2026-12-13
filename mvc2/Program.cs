@@ -2,6 +2,8 @@ using Microsoft.EntityFrameworkCore;
 using mvc2.Context;
 using mvc2.Repositories.Classes;
 using mvc2.Repositories.Interface;
+using mvc2.Services.Classes;
+using mvc2.Services.Interfaces;
 
 namespace mvc2
 {
@@ -20,7 +22,14 @@ namespace mvc2
 
             builder.Services.AddScoped<IPlanRepositories, PlanRepository>();
             builder.Services.AddScoped<IMemberShipRepository, MemberShipRepository>();
+            builder.Services.AddScoped<IMemberRepository, MemberRepository>();
 
+
+
+
+
+            builder.Services.AddScoped<IPlanService, PlanService>();
+            builder.Services.AddScoped<IMemberService, MemberService>();
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
