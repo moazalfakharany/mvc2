@@ -1,4 +1,5 @@
-﻿using mvc2.Repositories.Interface;
+﻿using AutoMapper;
+using mvc2.Repositories.Interface;
 using mvc2.Services.Interfaces;
 using mvc2.ViewModels.Member;
 
@@ -7,21 +8,16 @@ namespace mvc2.Services.Classes
     public class MemberService : IMemberService
     {
         private readonly IMemberRepository memberRepo;
+        private readonly IMapper mapper;
 
-        public MemberService(IMemberRepository memberRepo) {
+        public MemberService(IMemberRepository memberRepo,IMapper mapper) {
             this.memberRepo = memberRepo;
+            this.mapper = mapper;
         }
         public async Task<IEnumerable<MemberViewModel>> GetAllMemberAsync(CancellationToken ct = default)
         {
             var members = await memberRepo.GetAllAsync(ct);
-            var memberVM = members.Select(M => new MemberViewModel()
-            {
-                Id = M.Id,
-                Name = M.Name,
-                Email = M.Email,
-                Phone = M.Phone,
-                Gender = M.Gender.ToString()
-            });
+      var memberVM=mapper.Map<IEnumerable<MemberViewModel>>(members);
             return memberVM;
         }
 
